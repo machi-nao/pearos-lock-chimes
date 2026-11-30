@@ -3,8 +3,7 @@
 pearOS チャイム設定アプリ (v3: 複数音源フォルダ対応)
 Lock In / Lock Out それぞれのチャイム音と音量を設定する。
 
-音源は以下の2箇所を自動的にまとめて読み込む:
-  - システム側(自作した合成音など): /usr/local/share/sounds/pearos-chimes/{lock-in,lock-out}
+音源は以下のフォルダから自動的に読み込む:
   - ユーザー側(録音した生の音源など、sudo不要): ~/Music/pearos-chimes/{lock-in,lock-out}
 
 必要パッケージ: python-pyside6 (pacman -S pyside6)
@@ -24,7 +23,6 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 SOUND_DIRS = [
-    "/usr/local/share/sounds/pearos-chimes",
     os.path.expanduser("~/Music/pearos-chimes"),
 ]
 SUPPORTED_EXT = (".wav", ".ogg", ".flac")

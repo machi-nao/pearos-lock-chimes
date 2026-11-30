@@ -5,17 +5,11 @@
 set -e
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
-SOUND_DIR="/usr/local/share/sounds/pearos-chimes"
 
-echo "=== システム側の音源フォルダを作成 ==="
-sudo mkdir -p "$SOUND_DIR/lock-in" "$SOUND_DIR/lock-out"
-sudo cp "$REPO_DIR/sounds/lock-in/suzumushi.wav" "$SOUND_DIR/lock-in/"
-sudo cp "$REPO_DIR/sounds/lock-out/fanfare.wav" "$SOUND_DIR/lock-out/"
-sudo chmod -R a+rX "$SOUND_DIR"
-
-echo "=== ユーザー音源フォルダを作成(sudo不要で自分の音源を追加できる場所) ==="
-mkdir -p ~/Music/pearos-chimes/lock-in
-mkdir -p ~/Music/pearos-chimes/lock-out
+echo "=== 音源フォルダを作成(sudo不要・Dolphinで置くだけで追加できる場所) ==="
+mkdir -p ~/Music/pearos-chimes/lock-in ~/Music/pearos-chimes/lock-out
+cp -n "$REPO_DIR"/sounds/lock-in/*.wav ~/Music/pearos-chimes/lock-in/
+cp -n "$REPO_DIR"/sounds/lock-out/*.wav ~/Music/pearos-chimes/lock-out/
 
 echo "=== 設定アプリを配置 ==="
 mkdir -p ~/.local/share/pearos-chime-settings
