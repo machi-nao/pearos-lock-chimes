@@ -65,10 +65,12 @@ pearos-lock-chimes/
 3. Adjust volume with the sliders
 4. Click "Save" — it takes effect on the next lock/unlock
 
-To add your own sounds, just drop `.wav` / `.ogg` / `.flac` files into these folders — they show up automatically in the app's dropdowns, no reinstall needed:
+All sounds live in these folders (no `sudo` needed):
 
-~/Music/pearos-chimes/lock-in/
-~/Music/pearos-chimes/lock-out/
+- `~/Music/pearos-chimes/lock-in/`
+- `~/Music/pearos-chimes/lock-out/`
+
+`install.sh` copies the default sounds there. To add your own, just drop `.wav` / `.ogg` / `.flac` files into these folders in your file manager — they show up automatically in the app's dropdowns, no reinstall needed.
 
 
 ## Credits
